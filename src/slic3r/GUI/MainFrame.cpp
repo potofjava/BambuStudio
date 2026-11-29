@@ -88,6 +88,7 @@
 #include <slic3r/GUI/CreatePresetsDialog.hpp>
 #include "libslic3r/Log.hpp"
 #include "libslic3r/Utils.hpp"
+#include "libslic3r/BuildInfo.hpp"
 
 
 namespace Slic3r {
@@ -1337,7 +1338,10 @@ void MainFrame::update_title()
     // that is already shown: in the custom topbar on Windows, and in the native window title
     // on macOS/Linux (both set by Plater::priv::set_project_name).
     const wxString name  = m_plater->get_project_name();
-    const wxString title = (m_plater->is_project_dirty() && !name.IsEmpty()) ? ("* " + name) : name;
+    wxString       title = (m_plater->is_project_dirty() && !name.IsEmpty()) ? ("* " + name) : name;
+    // Tagged local/fork builds show their tag, so they can't be mistaken for an official install.
+    if (const std::string suffix = Slic3r::build_suffix(); !suffix.empty())
+        title += " [" + wxString::FromUTF8(suffix) + "]";
     if (title == m_title_cache)
         return;
     m_title_cache = title;

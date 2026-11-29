@@ -15,5 +15,22 @@ endif()
 
 set(SLIC3R_VERSION "02.09.02.62")
 
+# Optional tag for local/fork builds, e.g. "build-potofjava-14145", so they can be told apart from an
+# official install running side by side. Display only: SLIC3R_VERSION (used for 3mf/preset/cloud
+# version checks) is never changed. Empty, the default, gives the official behaviour.
+# The tag reaches C++ through BuildInfo.cpp only (not libslic3r_version.h), so a new tag
+# recompiles one file instead of the whole tree.
+set(SLIC3R_BUILD_SUFFIX "" CACHE STRING "Display-only build tag appended to the shown version (empty for official builds)")
+# Suffix for the data folder (%APPDATA%\BambuStudio<suffix>), so a tagged build keeps its own
+# settings, profiles, login and logs instead of sharing the official install's. Empty: shared.
+set(SLIC3R_DATA_DIR_SUFFIX "" CACHE STRING "Suffix for the user data folder name (empty for official builds)")
+if(SLIC3R_BUILD_SUFFIX)
+    set(SLIC3R_DISPLAY_VERSION "${SLIC3R_VERSION}-${SLIC3R_BUILD_SUFFIX}")
+    set(SLIC3R_FILE_DESCRIPTION "${SLIC3R_APP_NAME} (${SLIC3R_BUILD_SUFFIX})")
+else()
+    set(SLIC3R_DISPLAY_VERSION "${SLIC3R_VERSION}")
+    set(SLIC3R_FILE_DESCRIPTION "${SLIC3R_APP_NAME}")
+endif()
+
 string(REPLACE "." "," SLIC3R_COMMA_SEPARATED_VERSION ${SLIC3R_VERSION})
 set(SLIC3R_COMMA_SEPARATED_VERSION "${SLIC3R_COMMA_SEPARATED_VERSION}")

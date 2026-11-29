@@ -2792,6 +2792,9 @@ void GUI_App::init_app_config()
 #if BBL_INTERNAL_TESTING
             data_dir += BBL_INTERNAL_TESTING == 1 ? "Internal" : "Beta";
 #endif
+            // Tagged local/fork builds keep their own data folder (e.g. BambuStudio-potofjava),
+            // so they never touch the official install's settings, profiles or login.
+            data_dir += Slic3r::data_dir_suffix();
             //BBS create folder if not exists
             boost::filesystem::path data_dir_path(data_dir);
             boost::filesystem::path log_dir_path = data_dir_path / "log";
@@ -6999,6 +7002,9 @@ std::string GUI_App::format_display_version()
         else
             ++j;
     }
+    // Local/fork builds: "2.9.2.62-build-potofjava-14145". Display only, see BuildInfo.hpp.
+    if (const std::string suffix = Slic3r::build_suffix(); !suffix.empty())
+        version_display += "-" + suffix;
     return version_display;
 }
 

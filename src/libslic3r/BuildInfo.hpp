@@ -21,4 +21,16 @@ const char* build_time();
  */
 const char* build_commit();
 
+/**
+ * \brief Display-only tag of a local/fork build (CMake SLIC3R_BUILD_SUFFIX), e.g. "build-potofjava-14145"
+ *
+ * \note Empty in official builds. Never use it in version comparisons; SLIC3R_VERSION stays the real version.
+ */
+const char* build_suffix();
+
+/**
+ * \brief Suffix appended to the user data folder name (CMake SLIC3R_DATA_DIR_SUFFIX), empty in official builds
+ */
+const char* data_dir_suffix();
+
 } // namespace Slic3r

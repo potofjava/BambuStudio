@@ -7,4 +7,8 @@ const char* build_time() { return "@SLIC3R_BUILD_TIME@"; }
 
 const char* build_commit() { return "@SLIC3R_COMPILE_VERSION@"; }
 
+const char* build_suffix() { return "@SLIC3R_BUILD_SUFFIX@"; }
+
+const char* data_dir_suffix() { return "@SLIC3R_DATA_DIR_SUFFIX@"; }
+
 } // namespace Slic3r
